@@ -11,7 +11,7 @@ conectarBD();
 app.use(express.json());
 app.use(cors({
   origin: [
-    "https://hermanos-jota-ecomerce.netlify.app",
+    "https://medicalm-analitycs.netlify.app",
     "http://localhost:3000"
   ]
 }))
