@@ -12,8 +12,8 @@ function AdultoJoven() {
   return {
     hemograma: {
       globulos_rojos: {          // millones/µL
-        minimo: 4.1,
-        maximo: 5.9
+        minimo: 4100000,
+        maximo: 5900000
       },
       hemoglobina: {             // g/dL
         minimo: 12.5,

@@ -80,7 +80,6 @@ const realizarAnalisis = asyncHandler(async (req, res) => {
       formData,
       { headers: formData.getHeaders() }
     );
-    fs.unlinkSync(req.file.path);
 
     let datos = n8nResponse.data;
 
@@ -290,12 +289,22 @@ const realizarAnalisis = asyncHandler(async (req, res) => {
                         )}
                     }
                   };
-            res.json(revision)
+  res.json(revision)
 
-            } catch (error) {
-                console.error(error);
-                res.status(500).json({ error: "Error procesando el PDF" });
-            }
+  } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Error procesando el PDF" });
+  }
+  finally {
+    const filePath = req.file?.path;
+
+    if (filePath && fs.existsSync(filePath)) {
+      fs.unlink(filePath, (err) => {
+        if (err) console.error("Error eliminando archivo:", err.message);
+        else console.log("Archivo eliminado:", filePath);
+      });
+    }
+  }
 });
 
 const guardarAnalisis = asyncHandler(async (req, res) => {
